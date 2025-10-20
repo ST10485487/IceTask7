@@ -1,0 +1,236 @@
+/* CSS Variables for consistent theming */
+:root {
+    --primary-color: #2E8B57; /* Forest green */
+    --secondary-color: #D2691E; /* Chocolate */
+    --accent-color: #8B4513; /* Saddle brown */
+    --light-color: #FFF8DC; /* Cornsilk */
+    --dark-color: #2F4F4F; /* Dark slate gray */
+    --text-color: #333;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 2rem;
+    --border-radius: 8px;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: #f9f9f9;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Typography */
+h1, h2, h3 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: var(--dark-color);
+    margin-bottom: var(--spacing-md);
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+h2 {
+    font-size: 1.8rem;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: var(--spacing-sm);
+    margin-top: var(--spacing-lg);
+}
+
+h3 {
+    font-size: 1.4rem;
+    color: var(--accent-color);
+}
+
+p {
+    margin-bottom: var(--spacing-md);
+}
+
+/* Layout */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+header {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: var(--spacing-lg) 0;
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+header h1 {
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+header p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+section {
+    background: white;
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+/* Recipe Sections */
+.story-section {
+    background: var(--light-color);
+    border-left: 5px solid var(--secondary-color);
+}
+
+.ingredients-section, .instructions-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+}
+
+.ingredient-list, .instruction-list {
+    padding-left: var(--spacing-lg);
+}
+
+.ingredient-list li, .instruction-list li {
+    margin-bottom: var(--spacing-sm);
+}
+
+.instruction-list li {
+    margin-bottom: var(--spacing-lg);
+}
+
+.instruction-list h3 {
+    margin-bottom: var(--spacing-sm);
+    color: var(--primary-color);
+}
+
+/* Grid Layout for Recipe */
+.recipe-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+}
+
+@media (min-width: 768px) {
+    .recipe-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .intro-content, .story-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-lg);
+        align-items: center;
+    }
+}
+
+/* Ingredient Categories */
+.ingredient-categories {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+}
+
+@media (min-width: 576px) {
+    .ingredient-categories {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.ingredient-category {
+    margin-bottom: var(--spacing-md);
+}
+
+/* Tips Section */
+.tips-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+}
+
+@media (min-width: 768px) {
+    .tips-content {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.tip-card {
+    background: var(--light-color);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    border-top: 3px solid var(--primary-color);
+}
+
+/* Fun Facts */
+.fun-facts-section ul {
+    padding-left: var(--spacing-lg);
+}
+
+.fun-facts-section li {
+    margin-bottom: var(--spacing-sm);
+    padding-left: var(--spacing-sm);
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark-color);
+    color: white;
+    text-align: center;
+    padding: var(--spacing-lg) 0;
+}
+
+footer p {
+    margin-bottom: var(--spacing-sm);
+}
+
+/* Images */
+.intro-image img, .story-image img, .ingredients-image img, .instructions-image img {
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    section {
+        padding: var(--spacing-md);
+    }
+}
